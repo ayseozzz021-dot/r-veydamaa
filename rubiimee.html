@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>AYŞE'den RÜVEYDA'ya ÖZEL</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: url('cat-bg.jpg') no-repeat center center/cover;
+    color: #333;
+    overflow: hidden;
+  }
+  button {
+    font-size: 2rem;
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: transform 0.2s;
+  }
+  button:hover { transform: scale(1.2); }
+  .flower { background: #ffb6c1; }   /* toz pembe */
+  .wilted { background: #87ceeb; }   /* bebe mavisi */
+  .love { background: #ff7f50; color: white; } /* turuncu SEVGİM butonu */
+
+  #result, #happyResult, #sadResult {
+    margin-top: 20px;
+    font-size: 2rem;
+  }
+
+  /* Çiçek & kalp yağmuru */
+  .falling {
+    position: absolute;
+    top: -50px;
+    font-size: 2rem;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh); opacity: 0; }
+  }
+
+  /* Dev kalp */
+  #bigHeart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10rem;
+    display: none;
+    animation: pop 2s ease forwards;
+  }
+  @keyframes pop {
+    from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<h2>🌸 Seninle buluşunca / bana yazınca ben:</h2>
+<button id="papatyaBtn" class="flower">🌼</button>
+<div id="happyResult"></div>
+
+<h2>🥀 Benimle buluşmayınca / bana yazmayınca böyleyim:</h2>
+<button id="wiltedBtn" class="wilted">🥀</button>
+<div id="sadResult"></div>
+
+<h2>😺 Kediye basınca:</h2>
+<button id="catBtn">🐱</button>
+
+<h2>💖 Özel Buton:</h2>
+<button id="loveBtn" class="love">SEVGİM</button>
+
+<!-- Ses dosyaları -->
+<audio id="miyavSound" src="miyav.mp3"></audio>
+<audio id="happySound" src="happy.mp3"></audio>
+
+<!-- Dev kalp -->
+<div id="bigHeart"❤️</div>
+
+<script>
+  // Papatya
+  document.getElementById("papatyaBtn").addEventListener("click", function() {
+      document.getElementById("happyResult").innerHTML = "😊🎀";
+      document.getElementById("happySound").play();
+  });
+
+  // Solmuş çiçek
+  document.getElementById("wiltedBtn").addEventListener("click", function() {
+      document.getElementById("sadResult").innerHTML = "😭";
+      document.getElementById("sadSound").play();
+  });
+
+  // Kedi
+  document.getElementById("catBtn").addEventListener("click", function() {
+      document.getElementById("miyavSound").play();
+  });
+
+  // SEVGİM butonu → Kalp & çiçek yağmuru + büyük kalp
+  document.getElementById("loveBtn").addEventListener("click", function() {
+      // Yağmur efekti
+      for (let i = 0; i < 30; i++) {
+          let elem = document.createElement("div");
+          elem.classList.add("falling");
+          elem.style.left = Math.random() * 100 + "vw";
+          elem.style.animationDuration = (2 + Math.random() * 3) + "s";
+          elem.innerHTML = ["🌸","💖","🌼","💐","💕"][Math.floor(Math.random()*5)];
+          document.body.appendChild(elem);
+          setTimeout(() => elem.remove(), 5000);
+      }
+      // Dev kalp göster
+      let heart = document.getElementById("bigHeart");
+      heart.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
